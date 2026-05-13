@@ -190,7 +190,7 @@ export DOCKER_TAG=v1.0.2-ppc64le
 export BUILD_ARCH=crossbuild-ppc64le
 
 # Set the builder image
-export KUBEVIRT_BUILDER_IMAGE="quay.io/kubevirt/builder-cross:2604090246-9a1f806a7a"
+export KUBEVIRT_BUILDER_IMAGE="quay.io/pkenchap/builder-cross:2604090246-9a1f806a7a"
 
 # Set CentOS Stream version
 export KUBEVIRT_CENTOS_STREAM_VERSION=10
@@ -329,7 +329,7 @@ cd kubevirt
 git checkout ppc64le-2025
 
 # 2. Configure build environment
-export KUBEVIRT_BUILDER_IMAGE="quay.io/kubevirt/builder-cross:2604090246-9a1f806a7a"
+export KUBEVIRT_BUILDER_IMAGE="quay.io/pkenchap/builder-cross:2604090246-9a1f806a7a"
 export BUILD_ARCH="crossbuild-ppc64le"
 export DOCKER_PREFIX=quay.io/your-username
 export DOCKER_TAG="v1.0.2-ppc64le"
@@ -381,7 +381,7 @@ kubectl delete po -n kubevirt -l kubevirt.io=virt-api
 
 | Variable | Description | Required | Example |
 |----------|-------------|----------|---------|
-| `KUBEVIRT_BUILDER_IMAGE` | Builder image with toolchain | **Yes** | `quay.io/kubevirt/builder-cross:...` |
+| `KUBEVIRT_BUILDER_IMAGE` | Builder image with toolchain | **Yes** | `quay.io/pkenchap/builder-cross:...` |
 | `BUILD_ARCH` | Target architecture | **Yes** | `crossbuild-ppc64le` |
 | `DOCKER_PREFIX` | Container registry prefix | **Yes** | `quay.io/username` |
 | `DOCKER_TAG` | Image tag | No | `v1.0.2-ppc64le` |
