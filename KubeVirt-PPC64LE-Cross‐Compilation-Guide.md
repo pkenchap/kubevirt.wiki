@@ -129,7 +129,7 @@ KubeVirt uses **Bazel** as its build system, which runs inside Podman containers
 
 ```bash
 # Set the builder image for cross-compilation
-export KUBEVIRT_BUILDER_IMAGE="quay.io/kubevirt/builder-cross:2604090246-9a1f806a7a"
+export KUBEVIRT_BUILDER_IMAGE="quay.io/pkenchap/builder-cross:2604090246-9a1f806a7a"
 
 # Set the target architecture for cross-compilation
 export BUILD_ARCH="crossbuild-ppc64le"
