@@ -15,6 +15,7 @@ This guide provides **tested and proven** instructions for cross-compiling KubeV
 - [Getting Started](#getting-started)
 - [Cross-Compiling for PPC64LE](#cross-compiling-for-ppc64le)
 - [Building PPC64LE Container Images](#building-ppc64le-container-images)
+- [Verifying Built Images from Localhost](#verifying-built-images-from-localhost)
 - [Troubleshooting Build Issues](#troubleshooting-build-issues)
 - [Pushing Images with Skopeo](#pushing-images-with-skopeo)
 - [Deploying on PPC64LE Machine](#deploying-on-ppc64le-machine)
