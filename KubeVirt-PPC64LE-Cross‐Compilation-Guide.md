@@ -217,6 +217,103 @@ podman inspect ${DOCKER_PREFIX}/virt-operator:${DOCKER_TAG} | grep Architecture
 # Should show: "Architecture": "ppc64le"
 ```
 
+## Verifying Built Images from Localhost
+
+Before pushing images to a registry, you can verify that the built images are correct by extracting and inspecting them locally.
+
+### 1. Query Built Image Location
+
+Use Bazel to find the exact location of the built image:
+
+```bash
+./hack/dockerized "bazel cquery //cmd/virt-launcher:virt-launcher-image --output=files"
+```
+
+**Expected output:**
+```
+go version go1.24.9 linux/amd64
+INFO: Analyzed target //cmd/virt-launcher:virt-launcher-image (1262 packages loaded, 16107 targets configured).
+INFO: Found 1 target...
+bazel-out/k8-fastbuild/bin/cmd/virt-launcher/virt-launcher-image
+INFO: Elapsed time: 2.967s, Critical Path: 0.00s
+INFO: 0 processes.
+INFO: Build completed successfully, 0 total actions
+```
+
+### 2. Copy Image to Output Directory
+
+Copy the built image to the `_out` directory for easier access:
+
+```bash
+./hack/dockerized "cp -r bazel-out/k8-fastbuild/bin/cmd/virt-launcher/virt-launcher-image /root/go/src/kubevirt.io/kubevirt/_out/"
+```
+
+**Note**: The path inside the container is `/root/go/src/kubevirt.io/kubevirt/_out/`, which maps to your local `_out/` directory.
+
+### 3. Pull Image Using Podman
+
+Pull the OCI image from the local output directory:
+
+```bash
+podman pull oci:_out/virt-launcher-image
+```
+
+**Expected output:**
+```
+Getting image source signatures
+Copying blob 2980e43afab6 skipped: already exists
+Copying blob 990a9c434e5e skipped: already exists
+...
+Copying blob 6db5b0ae752d done   |
+Copying blob 7367fb76fded done   |
+Copying config 3ccddf68be done   |
+Writing manifest to image destination
+WARNING: image platform (linux/ppc64le) does not match the expected platform (linux/amd64)
+3ccddf68becec21044193b380576ad53427b15efd40493736b2d463d7df8002a
+```
+
+**Important**: The warning about platform mismatch is expected when pulling ppc64le images on an x86_64 machine. This confirms the image was built for the correct architecture.
+
+### 4. Verify Image Architecture
+
+List the pulled image and verify its details:
+
+```bash
+# List images by ID
+podman images | grep 3ccddf68be
+```
+
+**Expected output:**
+```
+<none>    <none>    3ccddf68bece  56 years ago  587 MB
+```
+
+**Note**: The unusual timestamp ("56 years ago") is a Bazel artifact and can be ignored.
+
+### 5. Tag the Image
+
+Tag the image with a meaningful name and version:
+
+```bash
+podman tag 3ccddf68bece quay.io/pkenchap/virt-launcher:v1.0.2-ppc64le
+```
+
+Replace `pkenchap` with your Quay.io username and adjust the version as needed.
+
+### 6. Inspect Image Architecture
+
+Confirm the image was built for ppc64le:
+
+```bash
+podman inspect quay.io/pkenchap/virt-launcher:v1.0.2-ppc64le --format '{{.Architecture}}'
+```
+
+**Expected output:**
+```
+ppc64le
+```
+
+
 ## Troubleshooting Build Issues
 
 ### Issue 1: Missing tar2files Rules for PPC64LE
